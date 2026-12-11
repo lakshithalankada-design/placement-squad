@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function allowedUid(uid) {
+      return uid in [
+        "CXkFnZcdyLTg9nEIqE81BF4Llk52",
+        "SWkrhfqYxxdSOW64kXotEj9YLem2",
+        "XX2EkiKMnDc2LVX3ySDxGziQibb2"
+      ];
+    }
+
+    function squadMember(squadId) {
+      return request.auth != null
+        && squadId == "placement-squad-2027"
+        && allowedUid(request.auth.uid);
+    }
+
+    match /squads/{squadId}/members/{uid} {
+      allow read: if squadMember(squadId);
+      allow create: if squadMember(squadId)
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["name", "track", "joinedAt"]);
+      allow update: if squadMember(squadId)
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["name", "track"]);
+      allow delete: if false;
+    }
+
+    match /squads/{squadId}/tasks/{taskId} {
+      allow read: if squadMember(squadId);
+      allow create: if squadMember(squadId)
+        && request.resource.data.createdBy == request.auth.uid
+        && (request.resource.data.assignedTo == "all"
+          || allowedUid(request.resource.data.assignedTo));
+      allow update: if squadMember(squadId)
+        && resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["title"]);
+      allow delete: if squadMember(squadId)
+        && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /squads/{squadId}/completions/{completionId} {
+      allow read: if squadMember(squadId);
+      allow create, update: if squadMember(squadId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.taskId is string
+        && completionId == request.resource.data.taskId + "_" + request.auth.uid
+        && request.resource.data.keys().hasOnly(["taskId", "uid", "done", "dateKey", "updatedAt"]);
+      allow delete: if squadMember(squadId)
+        && resource.data.uid == request.auth.uid;
+    }
+
+    match /users/{uid}/codingLogs/{logId} {
+      allow read, create, update, delete: if request.auth != null
+        && allowedUid(request.auth.uid)
+        && request.auth.uid == uid;
+    }
+  }
+}

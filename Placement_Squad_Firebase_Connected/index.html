@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Squad | Learn together. Grow together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-mark">PS</div><div class="eyebrow">PRIVATE LEARNING SPACE</div>
+      <h1>Placement Squad</h1><p class="subheading">Learn together. Grow together.</p>
+      <div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Log in</button><button type="button" class="auth-tab" id="signupTab">Create account</button></div>
+      <form id="authForm">
+        <label id="nameWrap" class="hidden">Your name<input id="displayName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="primary-btn full-btn" id="authSubmit" type="submit">Log in</button>
+      </form>
+      <button class="text-btn" id="forgotBtn" type="button">Forgot password?</button>
+      <p id="authMessage" class="auth-message" aria-live="polite"></p>
+      <p class="auth-note">Only the three approved squad accounts can access shared data.</p>
+    </div>
+  </section>
+  <div class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PS</div>
+        <div><strong>Placement Squad</strong><span>PRIVATE LEARNING SPACE</span></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="tasks"><span class="nav-icon">☑</span>My Daily Tasks</button>
+        <button class="nav-link" data-page="team"><span class="nav-icon">♧</span>Team Progress</button>
+        <button class="nav-link" data-page="leaderboard"><span class="nav-icon">♜</span>Leaderboard</button>
+        <button class="nav-link" data-page="coding"><span class="nav-icon">⌘</span>Coding Tracker</button>
+        <button class="nav-link" data-page="roadmap"><span class="nav-icon">⌁</span>Roadmap</button>
+        <button class="nav-link" data-page="resources"><span class="nav-icon">▤</span>Resources</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="squad-note"><div class="note-icon">✦</div><strong>Small steps. Big offers.</strong><p>Consistency beats cramming. Keep showing up.</p></div>
+        <div class="profile-mini"><div class="avatar avatar-blue" id="sideAvatar">?</div><div><strong id="sideName">Squad member</strong><span id="sideEmail">Squad member</span></div><button id="logoutBtn" aria-label="Log out" title="Log out">↪</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="crumbName">Dashboard</b></div>
+        <div class="top-actions"><span class="date-chip" id="todayDate"></span><div class="avatar avatar-blue" id="topAvatar">?</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">TUESDAY · YOUR SQUAD CHECK-IN</div><h1>Welcome back, <span id="welcomeName">Squad member</span> <span class="wave">✦</span></h1><p class="subheading">A little progress every day adds up. Let's make today count.</p></div>
+          <button class="primary-btn" data-go="tasks">View today's tasks <span>→</span></button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">PLACEMENT COUNTDOWN</span><h2>Your next chapter<br>starts with today's work.</h2><p>June 2027 · Campus placements</p><div class="countdown"><div><strong>183</strong><span>DAYS TO GO</span></div><div class="countdown-line"></div><div><strong>01</strong><span>SQUAD · 03 MEMBERS</span></div></div></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span>✦</span><strong>Show up<br>and level up.</strong><small>YOUR 2027 ERA</small></div><div class="floating-dot dot-one"></div><div class="floating-dot dot-two"></div></div>
+        </div>
+        <div class="section-heading"><div><h2>Your overview</h2><p>Keep an eye on the little wins.</p></div><span class="muted-label">TODAY</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Daily progress</span><span class="stat-icon blue-soft">◷</span></div><div class="stat-value"><strong id="dashPercent">0%</strong><span class="trend">of today's plan</span></div><div class="progress-track"><div class="progress-fill" id="dashProgress" style="width:0%"></div></div><small>Keep going — you're building momentum.</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green-soft">✓</span></div><div class="stat-value"><strong id="dashDone">0</strong><span class="trend">of 4 tasks</span></div><small>Your daily foundation is ready.</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Time planned</span><span class="stat-icon purple-soft">◴</span></div><div class="stat-value"><strong>80 <em>min</em></strong><span class="trend">core routine</span></div><small>Designed to fit a busy college day.</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Squad members</span><span class="stat-icon orange-soft">♧</span></div><div class="stat-value"><strong>03</strong><span class="trend">learning together</span></div><div class="avatar-stack"><span class="avatar avatar-blue">L</span><span class="avatar avatar-violet">A</span><span class="avatar avatar-orange">S</span><span class="stack-caption">Your team</span></div></article>
+        </div>
+        <div class="dashboard-bottom">
+          <article class="panel today-panel"><div class="panel-heading"><div><h3>Today's focus</h3><p>Your 80-minute foundation routine</p></div><button class="text-btn" data-go="tasks">See all →</button></div><div class="focus-list" id="focusList"></div></article>
+          <article class="panel team-panel"><div class="panel-heading"><div><h3>Squad pulse</h3><p>Everyone's progress at a glance</p></div><span class="live-dot">● LIVE</span></div><div class="team-mini-list" id="teamMiniList"><div class="empty-state">Your squad progress will appear here after teammates join.</div></div><div class="team-footnote">Your teammates' activity will appear when shared accounts are connected.</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-intro"><div class="eyebrow">YOUR DAILY ROUTINE</div><h1>My Daily Tasks</h1><p class="subheading">A realistic routine that keeps your placement preparation moving.</p></div>
+        <div class="task-summary"><div><span class="eyebrow">TODAY'S COMPLETION</span><strong id="taskPercent">0%</strong><p><span id="taskDone">0</span> of 4 core tasks completed</p></div><div class="big-progress"><div class="progress-track"><div class="progress-fill" id="taskProgress" style="width:0%"></div></div><small>80 minutes planned · Your pace matters more than perfection.</small></div></div>
+        <button class="primary-btn task-add-btn" id="addTaskBtn" type="button">+ Add a task</button>
+        <div class="task-list" id="taskList"></div>
+        <div class="gentle-tip"><span>✦</span><div><strong>Keep it sustainable</strong><p>Finish the core routine first. Extra practice is optional — don't sacrifice sleep or college work to chase a streak.</p></div></div>
+      </section>
+
+      <section class="page" id="page-team">
+        <div class="page-intro"><div class="eyebrow">ONE SQUAD, THREE JOURNEYS</div><h1>Team Progress</h1><p class="subheading">Celebrate each other's consistency, not just the final score.</p></div>
+        <div class="team-grid" id="teamGrid"></div>
+        <div class="panel privacy-panel"><span class="privacy-icon">⌑</span><div><h3>Progress with privacy</h3><p>Each member should be able to update only their own completion records. Shared team views are read-only for other members. Your task completions are editable only by your account. Teammates can view shared progress but cannot change your records.</p></div></div>
+      </section>
+
+      <section class="page" id="page-leaderboard">
+        <div class="page-intro"><div class="eyebrow">A FRIENDLY NUDGE</div><h1>Squad Leaderboard</h1><p class="subheading">Today's completed tasks across the squad. Keep it friendly and sustainable.</p></div>
+        <div class="panel leaderboard-panel"><div class="panel-heading"><div><h3>Today's consistency</h3><p>Live totals from your shared task list.</p></div><span class="week-chip">TODAY</span></div><div id="leaderboardRows" class="leaderboard-rows"><div class="empty-state">Leaderboard data will appear after squad members join.</div></div></div>
+      </section>
+
+      <section class="page" id="page-coding">
+        <div class="page-intro"><div class="eyebrow">BUILD YOUR PROBLEM-SOLVING MUSCLE</div><h1>Coding Tracker</h1><p class="subheading">Track the problems you solve. Start with Python, then build your DSA foundations.</p></div>
+        <div class="coding-layout"><article class="panel add-problem"><h3>Log a problem</h3><p>Record every small win.</p><form id="codingForm"><label>Problem name<input id="problemName" required placeholder="e.g. Count vowels in a string"></label><label>Topic<select id="problemTopic"><option>Python basics</option><option>Strings</option><option>Lists</option><option>Loops</option><option>Functions</option><option>SQL</option><option>DSA</option></select></label><label>Difficulty<select id="problemDifficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label><button class="primary-btn full-btn" type="submit">+ Add to tracker</button></form></article><article class="panel log-panel"><div class="panel-heading"><div><h3>Your practice log</h3><p id="problemCount">No problems logged yet</p></div><span class="stat-icon blue-soft">⌘</span></div><div id="problemLog" class="problem-log"><div class="empty-state">Your solved problems will show up here.</div></div></article></div>
+      </section>
+
+      <section class="page" id="page-roadmap">
+        <div class="page-intro"><div class="eyebrow">DECEMBER 2026 — JUNE 2027</div><h1>Your Placement Roadmap</h1><p class="subheading">A steady path from beginner foundations to placement-ready confidence.</p></div>
+        <div class="roadmap"><div class="roadmap-line"></div><article class="roadmap-item current"><div class="roadmap-dot"></div><div class="roadmap-date">DECEMBER 2026 <span class="current-tag">CURRENT</span></div><div class="roadmap-card"><h3>Python foundations</h3><p>Syntax, variables, conditions, loops, functions, strings and lists.</p><div class="roadmap-tags"><span>Python</span><span>Daily practice</span><span>Basics</span></div></div></article><article class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-date">JANUARY 2027</div><div class="roadmap-card"><h3>Problem-solving + SQL</h3><p>Build logic with beginner problems and learn SELECT, filtering, joins and grouping.</p><div class="roadmap-tags"><span>Python</span><span>SQL</span></div></div></article><article class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-date">FEBRUARY 2027</div><div class="roadmap-card"><h3>DSA foundations</h3><p>Arrays, strings, searching, sorting, stacks, queues and complexity basics.</p><div class="roadmap-tags"><span>DSA</span><span>Practice</span></div></div></article><article class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-date">MARCH 2027</div><div class="roadmap-card"><h3>Core CS + Python project</h3><p>DBMS, OOP, operating systems, networks and one polished project.</p><div class="roadmap-tags"><span>Core CS</span><span>Project</span></div></div></article><article class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-date">APRIL 2027</div><div class="roadmap-card"><h3>Interview preparation</h3><p>Resume, explaining projects, SQL practice, aptitude and common interview questions.</p><div class="roadmap-tags"><span>Resume</span><span>Interviews</span></div></div></article><article class="roadmap-item"><div class="roadmap-dot"></div><div class="roadmap-date">MAY — JUNE 2027</div><div class="roadmap-card"><h3>Mock interviews + placements</h3><p>Timed practice, mock interviews, revision and applying to suitable opportunities.</p><div class="roadmap-tags"><span>Mocks</span><span>Revision</span><span>Placements</span></div></div></article></div>
+      </section>
+
+      <section class="page" id="page-resources">
+        <div class="page-intro"><div class="eyebrow">YOUR LEARNING TOOLKIT</div><h1>Resources</h1><p class="subheading">A small, useful collection. Learn by reading and solving — not endless watching.</p></div>
+        <div class="resource-grid"><a class="resource-card" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noreferrer"><span class="resource-icon blue-soft">Py</span><div><span class="resource-type">OFFICIAL DOCUMENTATION</span><h3>Python Tutorial</h3><p>Learn Python concepts with clear examples.</p></div><span class="external">↗</span></a><a class="resource-card" href="https://www.hackerrank.com/domains/python" target="_blank" rel="noreferrer"><span class="resource-icon green-soft">⌘</span><div><span class="resource-type">PRACTICE</span><h3>HackerRank Python</h3><p>Short coding exercises to build confidence.</p></div><span class="external">↗</span></a><a class="resource-card" href="https://sqlbolt.com/" target="_blank" rel="noreferrer"><span class="resource-icon purple-soft">SQL</span><div><span class="resource-type">INTERACTIVE LEARNING</span><h3>SQLBolt</h3><p>Practice SQL queries one lesson at a time.</p></div><span class="external">↗</span></a><a class="resource-card" href="https://www.geeksforgeeks.org/aptitude/" target="_blank" rel="noreferrer"><span class="resource-icon orange-soft">%</span><div><span class="resource-type">APTITUDE</span><h3>Aptitude Practice</h3><p>Revise quantitative and logical reasoning.</p></div><span class="external">↗</span></a></div>
+      </section>
+      <footer class="footer">PLACEMENT SQUAD <span>·</span> Learn together. Grow together.</footer>
+    </main>
+  </div>
+  <dialog id="taskDialog" class="task-dialog"><form id="taskForm">
+    <div class="dialog-head"><h3>Create a squad task</h3><button type="button" id="closeTaskDialog" class="dialog-close">×</button></div>
+    <label>Task title<input id="newTaskTitle" required maxlength="100" placeholder="e.g. Practise Python loops"></label>
+    <label>Description<input id="newTaskDesc" maxlength="180" placeholder="What should be completed?"></label>
+    <label>Assign to<select id="assignTo"><option value="all">Everyone</option></select></label>
+    <label>Time estimate (minutes)<input id="newTaskMinutes" type="number" min="1" max="600" value="25"></label>
+    <div class="dialog-actions"><button type="button" class="text-btn" id="cancelTask">Cancel</button><button class="primary-btn" type="submit">Create task</button></div>
+  </form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
